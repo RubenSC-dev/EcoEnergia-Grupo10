@@ -1,0 +1,141 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function autenticado() { return request.auth != null; }
+    function dono(uid) { return autenticado() && request.auth.uid == uid; }
+    function texto(v, maximo) { return v is string && v.size() > 0 && v.size() <= maximo; }
+    function numero(v, maximo) { return v is number && v >= 0 && v <= maximo; }
+    function categoria(v) { return v in ['Iluminação','Climatização','Cozinha','Eletrodomésticos','Informática','Outros']; }
+    function categoriaForum(v) { return v in ['Dúvidas','Poupança','Equipamentos','Experiências','Outros']; }
+    function conta(uid) { return /databases/$(database)/documents/users/$(uid); }
+    function premio(uid, id) { return /databases/$(database)/documents/users/$(uid)/conquistas/$(id); }
+    function meta(uid, id) { return /databases/$(database)/documents/users/$(uid)/metas/$(id); }
+    function preferencias(d) { return numero(d.precoKwh, 1000) && numero(d.fatorEmissaoCo2, 1000); }
+    function medalha(pontos) {
+      return pontos >= 1000 ? 'Eco Mestre' : pontos >= 500 ? 'Eco Especialista' : pontos >= 200 ? 'Eco Consciente' : pontos >= 50 ? 'Eco Iniciante' : 'Sem medalha';
+    }
+    // As conquistas são imutáveis e os incrementos têm valores fixos.
+    // Os consumos e a execução das dicas são declarados pelo utilizador, não certificados pelo servidor.
+    function pontosValidos(uid, id, valor) {
+      return (id.matches('tip_d([1-9]|1[0-5])') && valor == 25)
+        || (id.matches('goal_[0-9]{4}-(0[1-9]|1[0-2])_(kwh|reducao|euros)') && valor == 50);
+    }
+    function mesAtual(mes) {
+      let partes = mes.split('-');
+      return int(partes[0]) == request.time.year() && int(partes[1]) == request.time.month();
+    }
+    function mesTerminado(mes) {
+      let partes = mes.split('-');
+      return int(partes[0]) < request.time.year() || (int(partes[0]) == request.time.year() && int(partes[1]) < request.time.month());
+    }
+    function metaElegivel(uid,id) {
+      let partes = id.split('_');
+      return mesTerminado(partes[1]) && exists(meta(uid,partes[1] + '_' + partes[2]));
+    }
+    function incremento(uid) {
+      let id = request.resource.data.ultimaConquista;
+      let caminho = premio(uid,id);
+      let p = getAfter(caminho).data.pontos;
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pontosVerdes','ultimaConquista'])
+        && id is string && !exists(caminho) && existsAfter(caminho)
+        && pontosValidos(uid,id,p) && request.resource.data.pontosVerdes is int
+        && request.resource.data.pontosVerdes <= 2147483647
+        && request.resource.data.pontosVerdes == resource.data.pontosVerdes + p;
+    }
+    match /users/{uid} {
+      allow read: if dono(uid);
+      allow create: if dono(uid) && request.resource.data.keys().hasOnly(['uid','nome','email','dataCriacao','pontosVerdes','precoKwh','fatorEmissaoCo2'])
+        && request.resource.data.uid == uid && texto(request.resource.data.nome, 120)
+        && request.resource.data.email is string && request.resource.data.email.size() <= 320
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.dataCriacao is int && request.resource.data.pontosVerdes == 0
+        && preferencias(request.resource.data);
+      allow update: if dono(uid) && ((request.resource.data.diff(resource.data).affectedKeys().hasOnly(['precoKwh','fatorEmissaoCo2']) && preferencias(request.resource.data)) || incremento(uid));
+      allow delete: if false;
+      match /equipamentos/{id} {
+        allow read, delete: if dono(uid);
+        allow create, update: if dono(uid) && request.resource.data.keys().hasOnly(['id','nome','categoria','potenciaW'])
+          && request.resource.data.id == id && texto(request.resource.data.nome, 120)
+          && categoria(request.resource.data.categoria) && numero(request.resource.data.potenciaW,100000000) && request.resource.data.potenciaW > 0;
+      }
+      match /consumos/{id} {
+        allow read, delete: if dono(uid);
+        allow create, update: if dono(uid) && request.resource.data.keys().hasOnly(['id','nomeEquipamento','categoria','kwh','dataIso','timestamp','equipamentoId','potenciaW','minutosUtilizacao'])
+          && request.resource.data.id == id && texto(request.resource.data.nomeEquipamento,120)
+          && categoria(request.resource.data.categoria) && numero(request.resource.data.kwh,100000000) && request.resource.data.kwh > 0
+          && texto(request.resource.data.dataIso,10) && request.resource.data.dataIso.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}|[0-9]{2}/[0-9]{2}/[0-9]{4}')
+          && request.resource.data.timestamp is int
+          && (request.resource.data.equipamentoId == null || texto(request.resource.data.equipamentoId,120))
+          && (request.resource.data.potenciaW == null || (numero(request.resource.data.potenciaW,100000000) && request.resource.data.potenciaW > 0))
+          && (request.resource.data.minutosUtilizacao == null || (numero(request.resource.data.minutosUtilizacao,100000000) && request.resource.data.minutosUtilizacao > 0));
+      }
+      match /metas/{id} {
+        allow read: if dono(uid);
+        allow create, update: if dono(uid) && request.resource.data.keys().hasOnly(['mes','tipo','limite','preco'])
+          && request.resource.data.mes is string && request.resource.data.mes.matches('[0-9]{4}-(0[1-9]|1[0-2])')
+          && mesAtual(request.resource.data.mes)
+          && request.resource.data.tipo in ['kwh','reducao','euros']
+          && id == request.resource.data.mes + '_' + request.resource.data.tipo
+          && numero(request.resource.data.limite,1000000) && request.resource.data.limite > 0
+          && (request.resource.data.tipo != 'reducao' || request.resource.data.limite < 100)
+          && numero(request.resource.data.preco,1000) && !exists(premio(uid,'goal_' + id));
+        allow delete: if false;
+      }
+      match /conquistas/{id} {
+        allow read: if dono(uid);
+        allow create: if dono(uid) && request.resource.data.keys().hasOnly(['pontos','data'])
+          && request.resource.data.data == request.time && request.resource.data.pontos is int
+          && pontosValidos(uid,id,request.resource.data.pontos)
+          && (id.matches('tip_.*') || metaElegivel(uid,id))
+          && getAfter(conta(uid)).data.ultimaConquista == id
+          && getAfter(conta(uid)).data.pontosVerdes == get(conta(uid)).data.pontosVerdes + request.resource.data.pontos;
+        allow update, delete: if false;
+      }
+      // Denúncias não são visíveis aos restantes utilizadores. Revisão pelo administrador na consola.
+      match /denuncias/{postId} {
+        allow read: if dono(uid);
+        allow create: if dono(uid) && publicacaoAtiva(postId)
+          && request.resource.data.keys().hasOnly(['postId','autorId','motivo','data'])
+          && request.resource.data.postId == postId && request.resource.data.autorId == uid
+          && request.resource.data.motivo in ['Conteúdo inadequado','Informação enganadora','Spam','Outro']
+          && request.resource.data.data == request.time;
+        allow update, delete: if false;
+      }
+    }
+    function publicacaoAtiva(postId) {
+      return exists(/databases/$(database)/documents/posts/$(postId)) && get(/databases/$(database)/documents/posts/$(postId)).data.deleted == false;
+    }
+    function autorValido(d) {
+      let p = get(conta(request.auth.uid)).data;
+      return d.autorId == request.auth.uid && d.autorNome == p.nome && texto(d.autorNome,120)
+        && d.medalha == medalha(p.pontosVerdes) && d.data == request.time;
+    }
+    function conteudoPost(d) { return texto(d.titulo,100) && texto(d.texto,2000) && categoriaForum(d.categoria); }
+    match /posts/{postId} {
+      // As publicações são partilhadas apenas entre contas autenticadas.
+      // Um documento eliminado fica sem conteúdo, para impedir a reutilização do ID.
+      allow read: if autenticado();
+      allow create: if autenticado() && request.resource.data.keys().hasOnly(['autorId','autorNome','medalha','data','titulo','texto','categoria','deleted'])
+        && request.resource.data.deleted == false && autorValido(request.resource.data) && conteudoPost(request.resource.data);
+      allow update: if dono(resource.data.autorId) && resource.data.deleted == false
+        && ((request.resource.data.diff(resource.data).affectedKeys().hasOnly(['titulo','texto','categoria']) && conteudoPost(request.resource.data))
+        || (request.resource.data.keys().hasOnly(['autorId','deleted']) && request.resource.data.deleted == true && request.resource.data.autorId == resource.data.autorId));
+      allow delete: if false;
+      match /comments/{id} {
+        allow read: if autenticado() && publicacaoAtiva(postId);
+        allow create: if autenticado() && publicacaoAtiva(postId)
+          && request.resource.data.keys().hasOnly(['autorId','autorNome','medalha','data','texto'])
+          && autorValido(request.resource.data) && texto(request.resource.data.texto,1000);
+        allow update: if dono(resource.data.autorId) && publicacaoAtiva(postId)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['texto']) && texto(request.resource.data.texto,1000);
+        allow delete: if dono(resource.data.autorId) && publicacaoAtiva(postId);
+      }
+      match /likes/{uid} {
+        allow read: if autenticado() && publicacaoAtiva(postId);
+        allow create: if dono(uid) && publicacaoAtiva(postId) && request.resource.data.keys().hasOnly(['data']) && request.resource.data.data == request.time;
+        allow delete: if dono(uid) && publicacaoAtiva(postId);
+        allow update: if false;
+      }
+    }
+  }
+}

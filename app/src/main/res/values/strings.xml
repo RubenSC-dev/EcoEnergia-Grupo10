@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EcoEnergia</string>
+    <string name="app_slogan">Monitorize o seu consumo, conheça a sua pegada de carbono e ganhe Pontos Verdes para uma utilização mais eficiente e sustentável da energia.</string>
+
+    <!-- Autenticação & Registo -->
+    <string name="title_login">Iniciar Sessão</string>
+    <string name="title_registo">Criar Conta</string>
+    <string name="label_nome">Nome Completo</string>
+    <string name="label_email">Endereço de Email</string>
+    <string name="label_password">Palavra-passe</string>
+    <string name="label_confirm_password">Confirmar Palavra-passe</string>
+    <string name="label_mostrar_password">Mostrar palavra-passe</string>
+    <string name="hint_nome">Ex: João Silva</string>
+    <string name="hint_email">exemplo@email.com</string>
+    <string name="hint_password">No mínimo 6 caracteres</string>
+    <string name="btn_iniciar_sessao">Iniciar sessão</string>
+    <string name="btn_criar_conta">Criar conta</string>
+    <string name="link_criar_conta">Ainda não tem conta? Criar conta</string>
+    <string name="link_ja_tem_conta">Já tem uma conta? Iniciar sessão</string>
+    <string name="link_esqueci_password">Esqueci-me da palavra-passe</string>
+    <string name="title_recuperar_password">Recuperação de Palavra-passe</string>
+    <string name="msg_recuperar_instrucoes">Introduza o seu email para receber um link de redefinição da palavra-passe.</string>
+    <string name="btn_enviar_email_recuperacao">Enviar Email</string>
+
+    <!-- Erros & Validações de Autenticação -->
+    <string name="err_email_invalido">Por favor, introduza um endereço de email válido.</string>
+    <string name="err_password_curta">A palavra-passe deve ter pelo menos 6 caracteres.</string>
+    <string name="err_passwords_diferentes">As palavras-passe introduzidas não coincidem.</string>
+    <string name="err_login_falhou">Falha ao iniciar sessão. Verifique as suas credenciais.</string>
+    <string name="msg_email_recuperacao_enviado">Email de redefinição enviado com sucesso! Verifique a sua caixa de entrada.</string>
+    <string name="msg_conta_criada_sucesso">Conta criada com sucesso! Bem-vindo ao EcoEnergia.</string>
+
+    <!-- Navegação -->
+    <string name="nav_inicio">Início</string>
+    <string name="nav_pegada">Pegada</string>
+    <string name="nav_pontos">Pontos</string>
+    <string name="nav_definicoes">Definições</string>
+
+    <!-- Ecrã Início (Monitorização) -->
+    <string name="title_inicio">EcoEnergia</string>
+    <string name="label_consumo_mes">Consumo este mês</string>
+    <string name="label_custo_estimado">Custo estimado</string>
+    <string name="title_evolucao_consumo">Evolução do consumo (kWh)</string>
+    <string name="title_por_categoria">Por categoria</string>
+    <string name="btn_registar_consumo">+ Registar consumo</string>
+    <string name="unit_kwh">%s kWh</string>
+    <string name="unit_euro">%s €</string>
+
+    <!-- Ecrã Registar / Editar consumo -->
+    <string name="title_registar_consumo">Registar consumo</string>
+    <string name="title_editar_consumo">Editar consumo</string>
+    <string name="label_nome_equipamento">Nome do Equipamento</string>
+    <string name="label_categoria">Categoria</string>
+    <string name="label_energia_kwh">Energia consumida (kWh)</string>
+    <string name="label_data">Data</string>
+    <string name="btn_guardar_consumo">Guardar consumo</string>
+    <string name="hint_equipamento">Ex: Frigorífico, Ar Condicionado…</string>
+    <string name="hint_kwh">Ex: 12.5</string>
+    <string name="hint_data">DD/MM/AAAA</string>
+    <string name="msg_campo_obrigatorio">Este campo é de preenchimento obrigatório.</string>
+    <string name="msg_valor_invalido">Por favor, introduza um valor numérico válido maior que zero.</string>
+
+    <!-- Ecrã Pegada de Carbono -->
+    <string name="title_pegada">Pegada de carbono</string>
+    <string name="label_emissoes_estimadas">Emissões estimadas</string>
+    <string name="label_equivalente_carro">Equivalente a cerca de %d km de carro</string>
+    <string name="title_evolucao_emissoes">Evolução das emissões (kg CO₂)</string>
+
+    <!-- Ecrã Recomendações e Pontos -->
+    <string name="title_pontos">Recomendações e Pontos Verdes</string>
+    <string name="title_dicas">Dicas para poupar</string>
+    <string name="title_meus_pontos">Os meus Pontos Verdes</string>
+    <string name="unit_pontos">%d pontos</string>
+    <string name="label_conquistas">Conquistas &amp; Recompensas</string>
+
+    <!-- Definições -->
+    <string name="title_definicoes">Definições da Conta</string>
+    <string name="label_preco_kwh">Preço da Eletricidade por kWh (€)</string>
+    <string name="label_fator_emissao">Fator de Emissão (kg CO₂/kWh)</string>
+    <string name="label_utilizador">Utilizador</string>
+    <string name="btn_guardar_definicoes">Guardar Definições</string>
+    <string name="btn_terminar_sessao">Terminar sessão</string>
+
+    <!-- Ações e Mensagens -->
+    <string name="msg_guardado_sucesso">Registo guardado com sucesso!</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+    <EditText android:id="@+id/etName" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:hint="Nome do equipamento" android:inputType="textCapWords" android:maxLength="100" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Categoria" android:layout_marginTop="12dp" />
+    <Spinner android:id="@+id/spCategory" android:layout_width="match_parent" android:layout_height="48dp" />
+    <EditText android:id="@+id/etPower" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:hint="Potência (W)" android:inputType="numberDecimal" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Consulte a etiqueta ou manual. A potência nominal permite obter uma estimativa, não uma medição." android:layout_marginTop="8dp" />
+</LinearLayout>

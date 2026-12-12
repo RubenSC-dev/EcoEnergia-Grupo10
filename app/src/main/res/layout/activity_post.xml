@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/headerLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_header_green"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="4dp">
+
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/btnBack"
+            style="@style/ForumHeaderButton"
+            android:contentDescription="@string/forum_voltar"
+            android:tooltipText="@string/forum_voltar"
+            app:srcCompat="@drawable/ic_back" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:accessibilityHeading="true"
+            android:text="@string/forum_publicacao"
+            android:textColor="@color/white"
+            android:textSize="21sp"
+            android:textStyle="bold" />
+
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/btnRefresh"
+            style="@style/ForumHeaderButton"
+            android:contentDescription="@string/forum_atualizar_publicacao"
+            android:tooltipText="@string/forum_atualizar_publicacao"
+            app:srcCompat="@drawable/ic_refresh" />
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/scrollView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:paddingVertical="8dp"
+                android:text="@string/forum_carregar_publicacao"
+                android:textColor="@color/text_medium"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:id="@+id/postCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_rounded"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/tvCategory"
+                    style="@style/ForumCategory"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    android:id="@+id/tvTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:accessibilityHeading="true"
+                    android:textColor="@color/text_dark"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvAuthor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textColor="@color/text_dark"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvMedal"
+                    style="@style/ForumMedal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    android:id="@+id/tvBody"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:textColor="@color/text_dark"
+                    android:textSize="16sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center_vertical">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnLike"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:minWidth="64dp"
+                        android:contentDescription="@string/forum_gostar"
+                        android:tooltipText="@string/forum_gostar"
+                        android:textColor="@color/selector_forum_like"
+                        app:backgroundTint="@color/selector_forum_like_bg"
+                        app:icon="@drawable/ic_heart_outline"
+                        app:iconPadding="6dp"
+                        app:iconTint="@color/selector_forum_like" />
+
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <androidx.appcompat.widget.AppCompatImageButton
+                        android:id="@+id/btnEdit"
+                        style="@style/ForumActionButton"
+                        android:contentDescription="@string/forum_editar_publicacao"
+                        android:tooltipText="@string/forum_editar_publicacao"
+                        android:visibility="gone"
+                        app:srcCompat="@drawable/ic_forum_edit" />
+
+                    <androidx.appcompat.widget.AppCompatImageButton
+                        android:id="@+id/btnDelete"
+                        style="@style/ForumActionButton"
+                        android:contentDescription="@string/forum_eliminar_publicacao"
+                        android:tooltipText="@string/forum_eliminar_publicacao"
+                        android:visibility="gone"
+                        app:srcCompat="@drawable/ic_forum_delete" />
+
+                    <androidx.appcompat.widget.AppCompatImageButton
+                        android:id="@+id/btnReport"
+                        style="@style/ForumActionButton"
+                        android:contentDescription="@string/forum_denunciar_publicacao"
+                        android:tooltipText="@string/forum_denunciar_publicacao"
+                        android:visibility="gone"
+                        app:srcCompat="@drawable/ic_forum_flag" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/thread"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityHeading="true"
+                    android:text="@string/forum_respostas"
+                    android:textColor="@color/text_dark"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical">
+
+                    <EditText
+                        android:id="@+id/etComment"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_input_field"
+                        android:gravity="top|start"
+                        android:hint="@string/forum_escrever_resposta"
+                        android:importantForAutofill="no"
+                        android:inputType="textMultiLine|textCapSentences"
+                        android:maxLength="1000"
+                        android:maxLines="5"
+                        android:minHeight="48dp"
+                        android:padding="12dp"
+                        android:textColor="@color/text_dark"
+                        android:textColorHint="@color/text_medium"
+                        android:textSize="14sp" />
+
+                    <androidx.appcompat.widget.AppCompatImageButton
+                        android:id="@+id/btnComment"
+                        style="@style/ForumActionButton"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_forum_send"
+                        android:contentDescription="@string/forum_publicar_resposta"
+                        android:tooltipText="@string/forum_publicar_resposta"
+                        app:srcCompat="@drawable/ic_forum_send"
+                        app:tint="@color/white" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvEmptyComments"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:paddingVertical="6dp"
+                    android:text="@string/forum_sem_respostas"
+                    android:textColor="@color/text_medium"
+                    android:textSize="14sp"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:id="@+id/listComments"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

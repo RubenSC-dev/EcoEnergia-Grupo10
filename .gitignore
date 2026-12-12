@@ -1,0 +1,24 @@
+*.iml
+.gradle
+/local.properties
+/.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+*.pem
+.env
+.env.*
+service-account*.json
+firebase-adminsdk*.json
+
+# Configuração Firebase excluída por opção do grupo
+google-services.json
+app/google-services.json

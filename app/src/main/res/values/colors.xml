@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Cores Principais - EcoEnergia -->
+    <color name="green_primary">#1B7D4B</color>
+    <color name="green_primary_dark">#125733</color>
+    <color name="green_light">#EAF6F0</color>
+
+    <!-- Texto e Neutros -->
+    <color name="text_dark">#122A1E</color>
+    <color name="text_medium">#4A6B5B</color>
+    <color name="text_muted">#7A9A8A</color>
+    <color name="bg_app">#F6FAF7</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- Gráficos e Barras -->
+    <color name="chart_bar_default">#81C784</color>
+    <color name="chart_bar_highlight">#1B7D4B</color>
+    <color name="progress_track">#D5EADF</color>
+    <color name="divider">#E0ECE5</color>
+
+    <!-- Ações destrutivas -->
+    <color name="red_error">#EF4444</color>
+</resources>

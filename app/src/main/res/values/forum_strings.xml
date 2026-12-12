@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="forum_comunidade">Comunidade</string>
+    <string name="forum_atualizar">Atualizar publicações</string>
+    <string name="forum_atualizar_publicacao">Atualizar publicação</string>
+    <string name="forum_pesquisar">Pesquisar publicações</string>
+    <string name="forum_filtrar_categoria">Filtrar por categoria</string>
+    <string name="forum_publicar">Publicar</string>
+    <string name="forum_nova_publicacao">Nova publicação</string>
+    <string name="forum_carregar_publicacoes">A carregar publicações…</string>
+    <string name="forum_sem_publicacoes">Nenhuma publicação encontrada.</string>
+    <string name="forum_ver_conversa">Ver conversa</string>
+    <string name="forum_voltar">Voltar</string>
+    <string name="forum_publicacao">Publicação</string>
+    <string name="forum_carregar_publicacao">A carregar publicação…</string>
+    <string name="forum_gostar">Gostar</string>
+    <string name="forum_retirar_gosto">Retirar gosto</string>
+    <string name="forum_erro_atualizar_gostos">Não foi possível consultar os gostos. Atualize a publicação.</string>
+    <plurals name="forum_estado_gostos">
+        <item quantity="one">%1$s. %2$d gosto.</item>
+        <item quantity="other">%1$s. %2$d gostos.</item>
+    </plurals>
+    <string name="forum_editar_publicacao">Editar publicação</string>
+    <string name="forum_eliminar_publicacao">Eliminar publicação</string>
+    <string name="forum_denunciar_publicacao">Denunciar publicação</string>
+    <string name="forum_respostas">Respostas</string>
+    <string name="forum_escrever_resposta">Escreva uma resposta</string>
+    <string name="forum_publicar_resposta">Publicar resposta</string>
+    <string name="forum_sem_respostas">Ainda não há respostas.</string>
+    <string name="forum_editar_resposta">Editar resposta</string>
+    <string name="forum_eliminar_resposta">Eliminar resposta</string>
+    <string name="medalhas_title">Medalhas</string>
+    <string name="medalha_desbloqueada">Desbloqueada</string>
+    <string name="medalha_bloqueada">Por desbloquear</string>
+    <string name="medalha_progresso">%1$s · %2$s</string>
+</resources>

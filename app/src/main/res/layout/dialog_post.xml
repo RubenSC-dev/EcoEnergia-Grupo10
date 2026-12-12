@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@color/bg_app">
+  <Spinner android:id="@+id/spCategory" android:layout_width="match_parent" android:layout_height="48dp"/>
+  <EditText android:id="@+id/etTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:background="@drawable/bg_input_field" android:padding="12dp" android:textColor="@color/text_dark" android:textColorHint="@color/text_muted" android:hint="Título" android:inputType="textCapSentences" android:maxLength="100"/>
+  <EditText android:id="@+id/etBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:background="@drawable/bg_input_field" android:padding="12dp" android:textColor="@color/text_dark" android:textColorHint="@color/text_muted" android:hint="Texto da publicação" android:inputType="textMultiLine|textCapSentences" android:minLines="3" android:maxLength="2000" android:gravity="top"/>
+</LinearLayout>

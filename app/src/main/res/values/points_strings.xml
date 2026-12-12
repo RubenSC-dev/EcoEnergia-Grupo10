@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dicas_com_contagem">%1$s (%2$d)</string>
+    <string name="dicas_expandidas">Lista expandida</string>
+    <string name="dicas_recolhidas">Lista recolhida</string>
+
+    <string name="goals_titulo">Objetivos de poupança</string>
+    <string name="goals_definir">Definir objetivo</string>
+    <string name="goals_escolher_tipo">Escolher o tipo de objetivo</string>
+    <string name="goals_vazio">Ainda não definiu objetivos.</string>
+    <string name="goals_tipo_consumo">Limite de consumo</string>
+    <string name="goals_tipo_reducao">Redução mensal</string>
+    <string name="goals_tipo_orcamento">Orçamento mensal</string>
+    <string name="goals_limite">Limite</string>
+    <string name="goals_registado">Registado</string>
+    <string name="goals_custo">Custo estimado</string>
+    <string name="goals_reduzir">Reduzir %1$s%% face ao mês anterior</string>
+    <string name="goals_em_curso">Em curso</string>
+    <string name="goals_acima_limite">Limite ultrapassado</string>
+    <string name="goals_sem_referencia">Faltam registos do mês anterior.</string>
+    <string name="goals_sem_registos">Sem consumos neste mês.</string>
+    <string name="goals_cumprida">Objetivo cumprido</string>
+    <string name="goals_nao_cumprida">Objetivo não cumprido</string>
+    <string name="goals_recebida">Recompensa recebida</string>
+    <string name="goals_receber">Receber 50 pontos</string>
+    <string name="goals_meta_invalida">Objetivo de redução inválido.</string>
+    <string name="goals_editar_reducao">Edite o objetivo para uma redução abaixo de 100%.</string>
+    <string name="goals_editar_mes">Objetivo para %1$s</string>
+    <string name="goals_editar_percentagem">Percentagem de redução</string>
+    <string name="goals_erro_reducao" formatted="false">Introduza uma redução superior a 0% e inferior a 100%.</string>
+    <string name="goals_erro_limite">Introduza um valor positivo até 1 000 000.</string>
+    <string name="goals_erro_guardar">Não foi possível guardar o objetivo.</string>
+    <string name="goals_guardar">Guardar</string>
+    <string name="goals_cancelar">Cancelar</string>
+    <string name="goals_valor_indisponivel">—</string>
+    <string name="goals_valor_pequeno">&lt; %1$s</string>
+    <string name="goals_unidade_kwh">kWh</string>
+    <string name="goals_unidade_euro">€</string>
+    <string name="goals_unidade_percentagem" formatted="false">%</string>
+    <color name="goal_atencao">#785019</color>
+</resources>
