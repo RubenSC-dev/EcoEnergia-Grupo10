@@ -64,7 +64,9 @@ Verificações manuais para a entrega:
 
 ## Limitações e trabalho futuro
 
-Consumos manuais, potência variável, fatores de custo/carbono ilustrativos e estimativas dependentes dos registos. Sem integração com contadores físicos, sem perfil público dedicado, sem alertas nem notificações. Estas últimas funcionalidades foram adiadas pelo grupo. Antes da entrega, confirmar a publicação das regras e validar os fluxos com o Firebase do grupo. O relatório final deve indicar os resultados obtidos e os contributos reais de cada elemento.
+Os consumos são registados manualmente. Os valores calculados dependem da potência indicada e do tempo de utilização, pelo que são estimativas. Os fatores de custo e de emissão predefinidos são ilustrativos.
+
+A integração com contadores físicos, o perfil público, os alertas de consumo e as notificações ficam para versões futuras.
 
 ## Referências
 
